@@ -45,6 +45,8 @@ app.innerHTML = `
               placeholder="github.com/owner/repository"
               spellcheck="false"
               autocomplete="off"
+              autocapitalize="none"
+              enterkeyhint="go"
               aria-describedby="form-message"
             />
           </label>
