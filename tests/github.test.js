@@ -47,3 +47,21 @@ test('scores only verified readiness signals', () => {
   assert.equal(scoreLabel(70), 'Strong foundation')
   assert.equal(scoreLabel(100), 'Contribution-ready')
 })
+
+test('parses repository URLs with trailing slashes, queries, www and pull paths', () => {
+  const expected = { owner: 'example', repo: 'project' }
+  for (const input of [
+    'https://github.com/example/project/',
+    'https://github.com/example/project?tab=readme&view=full',
+    'https://www.github.com/example/project',
+    'example/project/pulls',
+  ]) {
+    assert.deepEqual(parseRepositoryInput(input), expected, input)
+  }
+})
+
+test('rejects invalid characters in repository names', () => {
+  for (const input of ['example/project!', 'https://github.com/example/bad%20name', 'example/bad name']) {
+    assert.throws(() => parseRepositoryInput(input), /valid GitHub repository/, input)
+  }
+})
